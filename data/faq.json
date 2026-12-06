@@ -1,0 +1,14 @@
+[
+  {
+    "id_faq": 1,
+    "topik": "Pengiriman",
+    "pertanyaan": "Berapa lama proses pengiriman pesanan?",
+    "jawaban": "Pesanan yang masuk sebelum pukul 15.00 WIB akan dikirim di hari yang sama. Estimasi pengiriman 1-3 hari kerja untuk area Pulau Jawa dan 3-5 hari kerja untuk luar Pulau Jawa."
+  },
+  {
+    "id_faq": 2,
+    "topik": "Produk",
+    "pertanyaan": "Apakah kopi bisa dipesan dalam bentuk bubuk?",
+    "jawaban": "Bisa! Silakan cantumkan tingkat gilingan (halus, sedang, atau kasar) pada catatan pesanan saat melakukan checkout."
+  }
+]

@@ -1,0 +1,4 @@
+id_produk,id_kategori,nama,harga,stok,deskripsi
+1,1,Kopi Arabika Gayo 250g,85000,15,"Biji kopi arabika asli Aceh Gayo dengan profil roasting medium. Memiliki aroma floral dan rasa fruity yang segar dengan tingkat keasaman seimbang. Cocok untuk seduh manual V60 atau Aeropress."
+2,1,Kopi Robusta Lampung 250g,55000,30,"Biji kopi robusta pilihan dari Lampung dengan profil dark roast. Rasa pahit cokelat yang kuat dan body tebal, sangat cocok untuk campuran kopi susu kekinian atau tubruk."
+3,2,Drip Bag Coffee Mix (Isi 10),65000,0,"Paket praktis kopi seduh tetes berisi 5 sachet Arabika Gayo dan 5 sachet Robusta Lampung. Tinggal seduh air panas tanpa perlu alat seduh khusus."
