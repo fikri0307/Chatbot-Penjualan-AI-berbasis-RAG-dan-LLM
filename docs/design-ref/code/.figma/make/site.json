@@ -1,0 +1,10 @@
+{
+  "description": "Shop and manage orders with help from an AI shopping assistant that answers product questions, recommends items, and makes checkout easy.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

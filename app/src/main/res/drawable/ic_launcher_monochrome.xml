@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Pegangan tas -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M44.65,43.60 L44.65,41.05 C44.65,35.8861 48.8361,31.70 54.00,31.70 C59.1639,31.70 63.35,35.8861 63.35,41.05 L63.35,43.60"
+        android:strokeWidth="5.1"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="butt" />
+
+    <!-- Siluet tas dengan lubang mata & senyum (evenOdd) -->
+    <path
+        android:fillColor="#FF000000"
+        android:fillType="evenOdd"
+        android:pathData="M47.20,43.60 L60.80,43.60 A11.90,11.90 0 0,1 72.70,55.50 L72.70,64.00 A11.90,11.90 0 0,1 60.80,75.90 L47.20,75.90 A11.90,11.90 0 0,1 35.30,64.00 L35.30,55.50 A11.90,11.90 0 0,1 47.20,43.60 Z M44.14,57.20 A3.06,3.06 0 1,1 50.26,57.20 A3.06,3.06 0 1,1 44.14,57.20 Z M57.74,57.20 A3.06,3.06 0 1,1 63.86,57.20 A3.06,3.06 0 1,1 57.74,57.20 Z M50.31,62.77 L50.96,63.34 L51.84,63.79 L52.87,64.07 L54.00,64.17 L55.13,64.07 L56.16,63.79 L57.04,63.34 L57.69,62.77 A1.87,1.87 0 0,1 60.51,65.23 L59.12,66.45 L57.51,67.27 L55.78,67.75 L54.00,67.91 L52.22,67.75 L50.49,67.27 L48.88,66.45 L47.49,65.23 A1.87,1.87 0 0,1 50.31,62.77 Z" />
+
+    <!-- Kilau AI 4-sudut -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M73.55,33.40 L75.25,37.65 L79.50,39.35 L75.25,41.05 L73.55,45.30 L71.85,41.05 L67.60,39.35 L71.85,37.65 Z" />
+</vector>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Pegangan tas (amber #FFB84D) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M44.65,45.30 L44.65,41.05 C44.65,35.8861 48.8361,31.70 54.00,31.70 C59.1639,31.70 63.35,35.8861 63.35,41.05 L63.35,45.30"
+        android:strokeWidth="5.1"
+        android:strokeColor="#FFB84D"
+        android:strokeLineCap="round" />
+
+    <!-- Badan tas putih -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M47.20,43.60 L60.80,43.60 A11.90,11.90 0 0,1 72.70,55.50 L72.70,64.00 A11.90,11.90 0 0,1 60.80,75.90 L47.20,75.90 A11.90,11.90 0 0,1 35.30,64.00 L35.30,55.50 A11.90,11.90 0 0,1 47.20,43.60 Z" />
+
+    <!-- Mata kiri & kanan (#1F2A44) -->
+    <path
+        android:fillColor="#1F2A44"
+        android:pathData="M44.14,57.20 A3.06,3.06 0 1,1 50.26,57.20 A3.06,3.06 0 1,1 44.14,57.20 Z" />
+    <path
+        android:fillColor="#1F2A44"
+        android:pathData="M57.74,57.20 A3.06,3.06 0 1,1 63.86,57.20 A3.06,3.06 0 1,1 57.74,57.20 Z" />
+
+    <!-- Senyum tas (#2F80ED) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M48.90,64.00 C51.28,66.72 56.72,66.72 59.10,64.00"
+        android:strokeWidth="3.74"
+        android:strokeColor="#2F80ED"
+        android:strokeLineCap="round" />
+
+    <!-- Kilau AI 4-sudut (#FFB84D) -->
+    <path
+        android:fillColor="#FFB84D"
+        android:pathData="M73.55,33.40 L75.25,37.65 L79.50,39.35 L75.25,41.05 L73.55,45.30 L71.85,41.05 L67.60,39.35 L71.85,37.65 Z" />
+</vector>
