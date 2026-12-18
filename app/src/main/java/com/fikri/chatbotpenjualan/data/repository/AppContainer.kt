@@ -1,16 +1,18 @@
 package com.fikri.chatbotpenjualan.data.repository
 
-/**
- * Kontainer dependensi tunggal untuk menjaga konsistensi data mock in-memory
- * lintas ViewModel (`MainViewModel` dan `ChatViewModel`).
- */
 object AppContainer {
-    val productRepository: ProductRepository by lazy { MockProductRepository() }
-    val orderRepository: OrderRepository by lazy { MockOrderRepository() }
-    val chatRepository: ChatRepository by lazy {
-        MockChatRepository(
+    private const val BASE_URL = "http://192.168.137.1:8000"
+
+    val productRepository: ProductRepository by lazy {
+        RemoteProductRepository(baseUrl = BASE_URL)
+    }
+    val orderRepository: OrderRepository by lazy {
+        RemoteOrderRepository(
+            baseUrl = BASE_URL,
             productRepository = productRepository,
-            orderRepository = orderRepository,
         )
+    }
+    val chatRepository: ChatRepository by lazy {
+        RemoteChatRepository(baseUrl = BASE_URL)
     }
 }

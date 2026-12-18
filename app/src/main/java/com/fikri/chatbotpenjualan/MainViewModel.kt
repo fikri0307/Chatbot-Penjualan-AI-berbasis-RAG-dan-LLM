@@ -42,15 +42,17 @@ data class AppUiState(
     val produkList: List<Produk> = MockSeedData.produkList,
     val selectedKategoriId: String = "semua",
     val homeSearchQuery: String = "",
-    val selectedProdukId: String = MockSeedData.produkList.first().id,
-    val cart: List<CartItem> = MockSeedData.initialCart,
+    val selectedProdukId: String = "",
+    val cart: List<CartItem> = emptyList(),
     val createdOrderSuccess: Pesanan? = null,
     val pesananList: List<Pesanan> = MockSeedData.initialPesanan,
     val selectedOrderDetail: Pesanan? = null,
     val aiMemoryEnabled: Boolean = true,
 ) {
     val selectedProduk: Produk
-        get() = produkList.find { it.id == selectedProdukId } ?: produkList.first()
+        get() = produkList.find { it.id == selectedProdukId }
+            ?: produkList.firstOrNull()
+            ?: MockSeedData.produkList.first()
 
     val totalCartCount: Int
         get() = cart.sumOf { it.qty }
@@ -203,24 +205,26 @@ class MainViewModel(
         if (state.cart.isEmpty()) return
 
         viewModelScope.launch {
-            val newOrder = orderRepository.createOrder(
-                items = state.cart,
-                produkSnapshot = state.produkList,
-                userName = state.userName,
-                kurir = kurir,
-                ongkir = ongkir,
-                metodePembayaran = metodePembayaran,
-            )
-            productRepository.recordPurchase(state.cart)
-            _uiState.update {
-                it.copy(
-                    cart = emptyList(),
-                    createdOrderSuccess = newOrder,
+            try {
+                val newOrder = orderRepository.createOrder(
+                    items = state.cart,
+                    produkSnapshot = state.produkList,
+                    userName = state.userName,
+                    kurir = kurir,
+                    ongkir = ongkir,
+                    metodePembayaran = metodePembayaran,
                 )
+                _uiState.update {
+                    it.copy(
+                        cart = emptyList(),
+                        createdOrderSuccess = newOrder,
+                    )
+                }
+            } catch (e: Exception) {
+                android.util.Log.e("ORDER_ERROR", "Gagal createOrder", e)
             }
         }
     }
-
     fun viewCreatedOrder(order: Pesanan) {
         _uiState.update { current ->
             current.copy(
