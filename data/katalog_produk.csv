@@ -2,3 +2,8 @@ id_produk,id_kategori,nama,harga,stok,deskripsi
 1,1,Kopi Arabika Gayo 250g,85000,15,"Biji kopi arabika asli Aceh Gayo dengan profil roasting medium. Memiliki aroma floral dan rasa fruity yang segar dengan tingkat keasaman seimbang. Cocok untuk seduh manual V60 atau Aeropress."
 2,1,Kopi Robusta Lampung 250g,55000,30,"Biji kopi robusta pilihan dari Lampung dengan profil dark roast. Rasa pahit cokelat yang kuat dan body tebal, sangat cocok untuk campuran kopi susu kekinian atau tubruk."
 3,2,Drip Bag Coffee Mix (Isi 10),65000,0,"Paket praktis kopi seduh tetes berisi 5 sachet Arabika Gayo dan 5 sachet Robusta Lampung. Tinggal seduh air panas tanpa perlu alat seduh khusus."
+4,1,Kopi Arabika Toraja Sapan 250g,95000,12,"Biji kopi arabika dari dataran tinggi Toraja dengan profil roasting medium-dark. Memiliki aroma rempah lembut, rasa manis karamel, dan aftertaste bersih. Cocok untuk manual brew maupun espresso."
+5,1,House Blend Espresso 500g,125000,20,"Campuran 70% Arabika Gayo dan 30% Robusta Lampung dengan profil roasting medium-dark. Menghasilkan crema tebal, rasa cokelat gelap, dan keasaman rendah. Sangat cocok untuk mesin espresso dan kopi susu gula aren."
+6,2,Cold Brew Concentrate 250ml,45000,18,"Ekstrak kopi Arabika yang diseduh dingin selama 16 jam. Rasa halus dengan tingkat keasaman rendah. Cukup campurkan dengan air dingin atau susu segar sesuai selera."
+7,3,Kertas Filter V60 02 (Isi 100),38000,25,"Kertas saring kopi tipe kerucut ukuran 02 warna cokelat (unbleached). Cocok untuk dripper V60 dan menyaring ampas kopi dengan bersih."
+8,3,French Press Glass 350ml,89000,0,"Alat seduh manual berbahan kaca borosilikat tahan panas dengan penyaring stainless steel. Kapasitas 350ml cocok untuk 1 sampai 2 cangkir kopi."

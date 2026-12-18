@@ -1,0 +1,108 @@
+================================================================
+PANDUAN OPERASIONAL SAPAMART
+(Backend FastAPI + SQLite + ChromaDB & Frontend Android)
+================================================================
+
+Panduan ini berisi langkah-langkah menjalankan aplikasi SapaMart
+mulai dari menyalakan server backend hingga menguji transaksi
+checkout di aplikasi Android.
+
+----------------------------------------------------------------
+1. PERSYARATAN AWAL
+----------------------------------------------------------------
+- Laptop dan HP berada di jaringan yang sama (misalnya hotspot
+  laptop atau Wi-Fi yang sama).
+- Repository yang dibutuhkan:
+  1. Chatbot-Backend (VS Code / Terminal)
+  2. Chatbot-Android (Android Studio)
+- Python environment (venv) di Chatbot-Backend sudah terpasang
+  semua dependensinya.
+
+----------------------------------------------------------------
+2. MENJALANKAN BACKEND (CHATBOT-BACKEND)
+----------------------------------------------------------------
+1. Buka folder Chatbot-Backend di VS Code.
+2. Buka terminal, aktifkan virtual environment (jika ada).
+3. Jalankan server FastAPI dengan perintah:
+   uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
+4. Pastikan server aktif dan dapat diakses:
+   - API Produk : http://localhost:8000/api/products
+   - Swagger UI : http://localhost:8000/docs
+
+Catatan:
+- Jangan tutup terminal Uvicorn selama aplikasi Android sedang
+  digunakan.
+- Jika data katalog CSV diubah, jalankan ulang ingest ChromaDB:
+  python rag/ingest.py
+
+----------------------------------------------------------------
+3. MENYESUAIKAN ALAMAT IP DI ANDROID (CHATBOT-ANDROID)
+----------------------------------------------------------------
+1. Cek IP laptop yang terhubung dengan HP (jalankan `ipconfig`
+   di Command Prompt laptop, lihat IPv4 Address).
+   Contoh IP hotspot laptop: 192.168.137.1
+2. Buka file:
+   app/src/main/java/com/fikri/chatbotpenjualan/data/repository/AppContainer.kt
+3. Pastikan nilai BASE_URL sesuai dengan IP laptop:
+   private const val BASE_URL = "http://192.168.137.1:8000" (ini IP hospot laptop Jaffar)
+   (Ganti 192.168.137.1 dengan IP laptop masing-masing jika berbeda)
+4. Pastikan repository mengarah ke Remote (bukan Mock):
+   - productRepository -> RemoteProductRepository
+   - orderRepository   -> RemoteOrderRepository
+   - chatRepository    -> RemoteChatRepository
+
+----------------------------------------------------------------
+4. MENJALANKAN APLIKASI ANDROID
+----------------------------------------------------------------
+1. Colokkan HP Android ke laptop dengan USB Debugging aktif.
+2. Buka project Chatbot-Android di Android Studio.
+3. Klik tombol Run (ikon segitiga hijau) untuk memasang aplikasi
+   ke HP.
+   Catatan: Jika sebelumnya terpasang versi lama, lakukan
+   Uninstall aplikasi SapaMart di HP terlebih dahulu, lalu
+   Build -> Clean Project -> Run.
+
+----------------------------------------------------------------
+5. ALUR PENGGUNAAN & PENGUJIAN (DEMO)
+----------------------------------------------------------------
+A. Melihat Katalog Produk:
+   - Buka tab Beranda.
+   - Pastikan daftar produk kopi dan alat seduh muncul lengkap
+     sesuai data di backend (/api/products).
+   - Produk dengan stok 0 otomatis tidak memiliki badge Terlaris.
+
+B. Melakukan Transaksi (Checkout):
+   - Di Beranda atau Detail Produk, tekan tombol "+" untuk
+     menambahkan produk ke keranjang (ikon berubah menjadi centang).
+   - PENTING: Tombol "+" hanya memasukkan barang ke keranjang,
+     belum mengurangi stok.
+   - Buka ikon Keranjang di bagian atas layar Beranda.
+   - Pilih kurir (Reguler / Instan) dan metode pembayaran
+     (QRIS / BCA VA).
+   - Tekan tombol "Buat Pesanan" di bar paling bawah.
+   - Jika berhasil:
+     * Layar berpindah ke halaman "Pesanan Berhasil Dibuat".
+     * Di terminal VS Code muncul log:
+       POST /api/orders HTTP/1.1" 201 Created
+       GET /api/products HTTP/1.1" 200 OK
+     * Stok produk di Beranda dan di /api/products berkurang
+       sesuai jumlah yang dibeli.
+     * Pesanan baru tampil di tab Pesanan dengan format ID ORD-x.
+
+C. Menggunakan Chatbot AI:
+   - Tekan tombol tengah "Chat AI" untuk menanyakan rekomendasi
+     produk atau informasi kopi berdasarkan data ChromaDB.
+
+----------------------------------------------------------------
+6. PEMECAHAN MASALAH SINGKAT (TROUBLESHOOTING)
+----------------------------------------------------------------
+- Produk tidak muncul di HP:
+  Cek apakah server Uvicorn masih menyala, HP & laptop satu
+  jaringan, dan BASE_URL di AppContainer.kt sudah benar.
+- Error 422 saat tes manual di Swagger UI (POST /api/orders):
+  Pastikan nilai product_id >= 1, qty >= 1, no_hp minimal
+  5 karakter, dan alamat minimal 3 karakter.
+- Checkout tidak memicu POST /api/orders:
+  Pastikan benar-benar menekan tombol "Buat Pesanan" di dalam
+  halaman Keranjang (bukan hanya tombol "+" di Beranda).
+================================================================
